@@ -1,0 +1,13 @@
+import google.generativeai as genai
+genai.configure(api_key = "AIzaSyCjj0oNPF1KhhRYMto6Iex-jp2-TMxwMfY")
+apple = genai.GenerativeModel("gemini-2.5-flash")
+chat = apple.start_chat(history=[])
+print("Hii this is my first chatbot")
+while True:
+  user_input = input("user :")
+  if user_input.lower() == "shoot":
+    print("I'm quiting broo")
+    break
+
+  response=chat.send_message(user_input)
+  print("Apple :",response.text)
